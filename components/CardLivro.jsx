@@ -25,3 +25,22 @@ function CardLivro({ id, titulo, preco, onComprar }) {
         />
     ))
 }
+
+function CardLivro ({ id, titulo, autor, preco, onComprar, carregando }) {
+    <button
+        onClick={() => onComprar(id)}
+        disabled={carregando}
+        style={{
+            marginTop: '8px',
+            padding: '8px 16px',
+            backgroundColor: carregando ? '#95a5a6' : '#27ae60',
+            color: 'white',
+            border: 'none',
+            borderRadius: '4px',
+            cursor: carregando ? 'not-allowed' : 'pointer',
+            fontWeight: 'bold'
+        }}
+    >
+        {carregando ? 'Adicionando...' : 'Comprar'}
+    </button> 
+}
